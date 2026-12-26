@@ -7,3 +7,4 @@ graspologic==3.4.1
 networkx==3.3
 pandas==2.2.2
 tableprint==0.9.1
+python-dotenv>=1.0,<2

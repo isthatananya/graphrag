@@ -1,3 +1,6 @@
+import os
+from dotenv import load_dotenv
+
 from neo4j import GraphDatabase
 from langchain.embeddings import HuggingFaceEmbeddings
 from langchain_community.llms import Ollama
@@ -6,9 +9,10 @@ from neo4j_graphrag.experimental.pipeline.kg_builder import SimpleKGPipeline
 # -------------------------------
 # 1. Connect to Neo4j Aura (or local)
 # -------------------------------
-uri = "neo4j+s://neo4j.databases.neo4j.io"
-username = "neo4j"
-password = "CeI9fhJwGxoHvkOO0d8N6km0JGfI9ypPMVcBJlEE0_Q"
+load_dotenv()
+uri = os.environ["NEO4J_URI"]
+username = os.environ["NEO4J_USERNAME"]
+password = os.environ["NEO4J_PASSWORD"]
 driver = GraphDatabase.driver(uri, auth=(username, password))
 
 # -------------------------------
