@@ -43,3 +43,10 @@ Install dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
+
+## Neo4j configuration
+
+Copy `.env.example` to `.env` in the project directory and fill in your Neo4j URI, username, and password. For Aura, use the connection URI from its console (typically `neo4j+s://...`). The `.env` file is ignored by Git. Alternatively, set these variables in your shell.
+
+Never commit real credentials or print them to logs. If a credential was previously published, rotate it in Neo4j before using it again; removing it from current source does not remove it from Git history.
